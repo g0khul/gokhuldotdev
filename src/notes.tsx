@@ -18,7 +18,7 @@ export interface Note {
   links: string[]
   /** entries of the collections it shows (jobs, builds, projects): graph nodes with anchors */
   things: Thing[]
-  sections: { h?: string; body: ReactNode }[]
+  sections: { h?: string; about?: string; body: ReactNode }[]
 }
 
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -430,7 +430,8 @@ const wikilinks = (text: string) => [...text.matchAll(/\[\[([^\]|]+)/g)].map((m)
 /* ---------- blocks: each renders one collection from data.ts ---------- */
 const coverHost = (u?: string) => (u ? 'live · ' + host(u).split('.').slice(-2).join('.') : 'code only · github.com')
 
-const BLOCKS: Record<Block, { things?: Thing[]; render: () => ReactNode }> = {
+/** things: graph nodes and search results; about: extra words its section can be searched by */
+const BLOCKS: Record<Block, { things?: Thing[]; about?: string; render: () => ReactNode }> = {
   '@hero': {
     render: () => (
       <div className="duo">
@@ -508,7 +509,7 @@ const BLOCKS: Record<Block, { things?: Thing[]; render: () => ReactNode }> = {
     ),
   },
   '@feed': { render: () => <Feed /> },
-  '@activity': { render: () => <Activity /> },
+  '@activity': { about: 'github · leetcode', render: () => <Activity /> },
   '@lanes': {
     render: () => (
       <div className="rows">
@@ -538,6 +539,7 @@ export const NOTES: Note[] = notes.map((n) => {
     things: items.filter(isBlock).flatMap((b) => BLOCKS[b].things ?? []),
     sections: n.sections.map((s) => ({
       h: s.h,
+      about: s.body.flatMap((x) => (isBlock(x) && BLOCKS[x].about) || []).join(' · ') || undefined,
       body: s.body.map((x, i) => (isBlock(x) ? <Fragment key={i}>{BLOCKS[x].render()}</Fragment> : <p key={i}>{md(x)}</p>)),
     })),
   }

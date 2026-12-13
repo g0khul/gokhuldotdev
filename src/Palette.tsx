@@ -20,7 +20,7 @@ export function Palette({ actions, recent, current, go, close }: {
 
   const all = useMemo(() => {
     const notes = NOTES.map((n, i): Item => ({ group: 'notes', glyph: n.icon, label: n.title, sub: n.excerpt, key: String(i + 1), run: () => go(n.path) }))
-    const sections = NOTES.flatMap((n) => n.sections.filter((s) => s.h).map((s): Item => ({ group: 'sections', glyph: '#', label: s.h!, sub: 'in ' + n.title, run: () => go(n.path + '#' + slug(s.h!)) })))
+    const sections = NOTES.flatMap((n) => n.sections.filter((s) => s.h).map((s): Item => ({ group: 'sections', glyph: '#', label: s.h!, sub: ['in ' + n.title, s.about].filter(Boolean).join(' · '), run: () => go(n.path + '#' + slug(s.h!)) })))
     const things = NOTES.flatMap((n) => (n.things ?? []).map((t): Item => ({ group: 'work', glyph: '◇', label: t.name, sub: [n.title, ...t.tech].join(' · '), run: () => go(n.path + '#' + slug(t.name)) })))
     return { notes, rest: [...sections, ...things, ...actions] }
   }, [actions, go])

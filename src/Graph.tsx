@@ -70,7 +70,8 @@ export function Graph({ focus, all, onOpen }: { focus: string; all?: boolean; on
     // rings: the focus in the middle, its links around it, their tech further out
     const depth = new Map([[focus, 0]]), queue = [focus]
     while (queue.length) { const a = queue.shift()!; ADJ.get(a)!.forEach((b) => { if (idx.has(b) && !depth.has(b)) { depth.set(b, depth.get(a)! + 1); queue.push(b) } }) }
-    const ring = nodes.map((p) => { const d = depth.get(p.n.id) ?? 3; return d === 0 ? 0 : (all ? [0, 110, 200, 280][d] : 95) * (0.6 + R() * 0.75) })
+    // anything 3+ steps away (or unreachable) shares the outer ring
+    const ring = nodes.map((p) => { const d = Math.min(depth.get(p.n.id) ?? 3, 3); return d === 0 ? 0 : (all ? [0, 110, 200, 280][d] : 95) * (0.6 + R() * 0.75) })
 
     const step = () => {
       for (let i = 0; i < nodes.length; i++) {
