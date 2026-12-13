@@ -1,67 +1,26 @@
 <!doctype html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gokhul · software engineer obsessed with details, optimized for impact</title>
-  <meta name="description"
-    content="Gokhul, a software engineer who obsesses over details and optimizes for impact. Backend, platform, and product engineering." />
-  <meta name="author" content="Gokhul" />
-
-  <!-- Open Graph / social cards -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Gokhul · software engineer obsessed with details, optimized for impact" />
-  <meta property="og:description" content="Obsessed with details, optimized for impact. An explorable workspace of what I'm building, writing, and shipping." />
-  <meta property="og:url" content="https://gokhul.dev" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:creator" content="@g0khul" />
-
-  <style>
-    html, body { background: #000; }
-    html.light, html.light body { background: #fff; }
-  </style>
-  <script>
-    // set theme before paint to prevent flash; respect OS preference on first visit
-    (function () {
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--head-->
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // theme and panel choices before first paint, so nothing flashes
       try {
-        var stored = localStorage.getItem('ws:theme');
-        var light = stored ? stored === 'light'
-          : window.matchMedia('(prefers-color-scheme: light)').matches;
-        if (light) document.documentElement.classList.add('light');
+        var d = document.documentElement, s = localStorage, t = s.getItem('ws:theme')
+        if (t === 'light' || t === 'dark') d.dataset.theme = t
+        if (s.getItem('ws:no-side')) d.classList.add('no-side')
+        if (s.getItem('ws:no-rail')) d.classList.add('no-rail')
       } catch (e) {}
-    })();
-  </script>
-
-  <!-- structured data: Person -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Gokhul",
-    "jobTitle": "Software Engineer",
-    "url": "https://gokhul.dev",
-    "email": "mailto:hello@gokhul.dev",
-    "sameAs": [
-      "https://github.com/g0khul",
-      "https://www.linkedin.com/in/g0khul/",
-      "https://x.com/g0khul",
-      "https://substack.com/@gokhul"
-    ]
-  }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet">
-</head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <!--data-->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

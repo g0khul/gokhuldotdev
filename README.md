@@ -1,111 +1,61 @@
-# Gokhul.dev My Personal Portfolio
+# gokhul.dev
 
-A modern, Obsidian inspired personal website and knowledge management workspace built with React, TypeScript, and Vite.
+My personal site, built like an Obsidian vault: notes joined by `[[wikilinks]]`, a live link graph, backlinks, and a command palette (⌘K). It works on laptop, tablet and phone.
 
-## About
+**Live:** [gokhul.dev](https://gokhul.dev)
 
-Gokhul.dev is a personal portfolio and digital workspace that combines the power of modern web technologies with the intuitive, graph based note taking experience inspired by [Obsidian](https://obsidian.md). It serves as both a showcase of work and a functional knowledge management system for exploring ideas, projects, and connections.
+## Updating content
 
-**Design Philosophy:** This project draws inspiration from [Obsidian's](https://obsidian.md) elegant interface and powerful linking capabilities, reimagined as a web first experience with interactive graph visualizations, command palette navigation, and a responsive workspace interface.
+**Everything on the site is data in `src/data.ts`.** You add, change or remove entries there. No other file needs to change.
 
-## Features
+| In `src/data.ts` | Controls |
+| --- | --- |
+| `site` | Name, role, stack, base location, status, "currently", home chips |
+| `social` | Links on the connect note, search and structured data |
+| `experience`, `builds`, `projects`, `killed`, `lanes` | The collections the notes show |
+| `notes` | The notes themselves: title, URL, sidebar group, text, sections |
 
-- 📝 **Note-based workspace**: Create, organize, and view notes in a clean, distraction-free environment
-- 🕸️ **Graph visualization**: See connections between notes and explore relationships visually
-- ⌨️ **Command palette**: Quick navigation and actions using keyboard shortcuts (Obsidian-style)
-- 🎨 **Responsive design**: Seamless experience across desktop and mobile devices
-- 📊 **Analytics**: Integrated with Vercel Analytics for performance monitoring
-- ⚡ **Fast & optimized**: Built with Vite for instant HMR and lightning-fast builds
+Text fields understand a little markdown: `[[projects]]` or `[[projects|label]]` links a note, `[label](https://…)` is an external link, and `**bold**` and `*accent*` work too. Links between notes, backlinks and graph edges all come from those `[[wikilinks]]`, so you never wire them up by hand.
 
-## Tech Stack
+- **New project:** add an entry to `projects`. It gets a generated cover drawn from its name and tech; set `image` to show a screenshot instead. It also shows up in search and in the graph, and its tech joins it to related work.
+- **New job or build:** add it to `experience` or `builds`.
+- **New note:** add an object to `notes` with a `path`. A section body is a list of paragraphs and blocks like `'@projects'`. The sidebar, sitemap, search, graph and previous/next links pick it up.
 
-- **Frontend:** React 19 + TypeScript
-- **Build tool:** Vite 8
-- **Styling:** Tailwind CSS 4
-- **Deployment:** Vercel
-- **Monitoring:** Vercel Analytics & Speed Insights
-- **Icons:** React Icons
+`src/notes.tsx` only handles layout: it turns the data into pages, with one renderer per block. The "updated" date in the status bar is the date of the last commit.
 
-## Getting Started
+## How it works
 
-### Prerequisites
-
-- Node.js 18+ 
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/gokhuldotdev.git
-cd gokhuldotdev
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Start the development server:
-```bash
-npm run dev
-```
-
-The application will open at `http://localhost:5173`
-
-## Available Commands
-
-```bash
-# Start development server with HMR
-npm run dev
-
-# Build for production
-npm run build
-
-# Run ESLint to check code quality
-npm run lint
-
-# Preview production build locally
-npm run preview
-```
-
-## Project Structure
+- **Static HTML for every page.** `npm run build` renders each note to real HTML (`/`, `/building`, `/writing`, `/projects`, `/killed`, `/connect`, plus `404.html`). Search engines and link previews read the content without running JavaScript, and React then takes over in the browser. See `src/entry-server.tsx` and `scripts/prerender.js`.
+- **SEO.** Each page has its own title, description and canonical URL, plus Open Graph tags and image (`public/og.png`). JSON-LD (`WebSite`, `ProfilePage`, `Person` with `sameAs` links) ties the site to GitHub, LinkedIn, X and Substack. `sitemap.xml` is generated on build. All of this is in `src/seo.ts`.
+- **Behaves like a normal website.** Real URLs and links, so ⌘/Ctrl-click opens a new tab. The back/forward buttons and reload keep your scroll position. Sections can be linked (`/#the-path`), and old `/#note` links still redirect.
+- **Writing feed.** Substack posts are fetched at build time and baked into the HTML. `api/substack.ts` (a Vercel function) refreshes them in the browser.
 
 ```
 src/
-├── workspace/          # Core workspace components
-│   ├── WorkspaceShell.tsx    # Main workspace container
-│   ├── Sidebar.tsx           # Navigation sidebar
-│   ├── NoteView.tsx          # Note rendering component
-│   ├── Graph.tsx             # Graph visualization
-│   ├── CommandPalette.tsx    # Command palette/search
-│   └── ...
-├── App.tsx            # Main application component
-└── main.tsx           # Entry point
+  data.ts           all content: profile, collections, notes
+  notes.tsx         layout: markdown, blocks, generated covers, Substack feed
+  App.tsx           shell: sidebar, top bar, note, rail, status bar, routing, shortcuts
+  Graph.tsx         canvas graph (notes → work → tech)
+  Palette.tsx       ⌘K search
+  seo.ts            <head> tags and structured data
+  feed.ts           Substack RSS parsing (shared by build, API and browser)
+  entry-server.tsx  build-time renderer
+  index.css         all styles (tokens, layout, light/dark)
+scripts/prerender.js  writes dist/<page>/index.html, 404.html, sitemap.xml
+api/substack.ts       Vercel function: RSS → JSON
 ```
 
-## Performance
+## Commands
 
-The site includes:
-- **Vercel Analytics** for tracking user behavior
-- **Speed Insights** for monitoring Core Web Vitals
-- Optimized builds with TypeScript strict mode
-- Fast refresh during development with Vite
+```bash
+npm install
+npm run dev       # http://localhost:5173 (client-rendered; /api isn't served here)
+npm run build     # type-check, build, prerender every page into dist/
+npm run lint
+```
 
-## Deployment
+Deployed on Vercel (`vercel.json` turns on clean URLs and long caching for hashed assets).
 
-This project is deployed on [Vercel](https://vercel.com). Simply connect your GitHub repository to Vercel for automatic deployments on every push.
+## Keyboard
 
-## License
-
-This project is open source and available under the MIT License.
-
-## Connect
-
-- Portfolio: [gokhul.dev](https://gokhul.dev)
-- GitHub: [@gokhul](https://github.com/g0khul)
-- X: [@gokhul](https://x.com/g0khul)
-
----
-
-Built with ❤️ using [React](https://react.dev) + [TypeScript](https://www.typescriptlang.org/) + [Vite](https://vitejs.dev), inspired by [Obsidian](https://obsidian.md)
+`⌘K` or `/` search · `g h` home · `j`/`k` next/previous note · `1`–`6` jump · `[` `]` toggle panels · `\` full graph · `t` theme · `?` help

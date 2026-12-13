@@ -20,4 +20,6 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  // notes.tsx is content: it exports data next to its small components, so hot reload falls back to a full reload there
+  { files: ['src/notes.tsx'], rules: { 'react-refresh/only-export-components': 'off' } },
 ])

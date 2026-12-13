@@ -1,33 +1,21 @@
+import '@fontsource-variable/hanken-grotesk'
+import '@fontsource-variable/jetbrains-mono'
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { App } from './App'
+import { setPosts, setStats } from './notes'
+import type { Post } from './feed'
+import type { Stats } from './stats'
 import './index.css'
-import App from './App.tsx'
 
-// Easter egg for curious developers
-console.log(
-  `%cgokhul`,
-  'font-size: 22px; font-weight: 700; color: #6d28d9;',
-)
-console.log(
-  `%cif you've poked around in here, we'd probably get along. let's connect.`,
-  'font-size: 14px; font-weight: 600; color: #f4f4f2;',
-)
-console.log(
-  `%c→ hello@gokhul.dev   ·   type gokhul() to say hi`,
-  'font-size: 12px; color: #8a8a85;',
-)
+console.log('%cgokhul', 'font: 700 22px sans-serif; color: #6d28d9')
+console.log("%cif you've poked around in here, we'd probably get along → hello@gokhul.dev", 'font: 600 13px sans-serif')
 
-// a tiny reward for the truly curious
-;(window as unknown as { gokhul?: () => string }).gokhul = () => {
-  console.log(
-    '%clet\'s build something. → hello@gokhul.dev',
-    'font-size: 13px; color: #6d28d9;',
-  )
-  return 'hello@gokhul.dev'
-}
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const w = window as { __POSTS__?: Post[]; __STATS__?: Stats | null }
+setPosts(w.__POSTS__ ?? [])
+setStats(w.__STATS__ ?? null)
+const root = document.getElementById('root')!
+const app = <StrictMode><App url={location.pathname} /></StrictMode>
+// built pages arrive pre-rendered: hydrate them; the dev server sends an empty shell
+if (root.firstElementChild) hydrateRoot(root, app)
+else createRoot(root).render(app)
