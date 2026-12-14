@@ -1,7 +1,7 @@
 // After `vite build`: write a real HTML file for every note, a 404 page and the sitemap.
 import { readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs'
 
-const { render, routes, posts, stats, updated } = await import('../dist/.ssr/entry-server.js')
+const { render, routes, posts, stats, updated, badgeJs } = await import('../dist/.ssr/entry-server.js')
 const template = readFileSync('dist/index.html', 'utf8')
 const [list, st] = await Promise.all([posts(), stats()])
 const json = (v) => JSON.stringify(v).replace(/</g, '\\u003c')
@@ -20,5 +20,7 @@ writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${routes.map((p) => `  <url><loc>https://gokhul.dev${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}
 </urlset>
 `)
+// the "built by" badge for side projects, from the same data as the site
+writeFileSync('dist/badge.js', badgeJs(readFileSync('public/favicon.svg', 'utf8').trim()))
 rmSync('dist/.ssr', { recursive: true })
-console.log(`prerendered ${routes.length} pages + 404, ${list.length} posts, stats ${st ? [st.gh && 'github', st.lc && 'leetcode'].filter(Boolean).join('+') : 'none'}, sitemap`)
+console.log(`prerendered ${routes.length} pages + 404, ${list.length} posts, stats ${st ? [st.gh && 'github', st.lc && 'leetcode'].filter(Boolean).join('+') : 'none'}, sitemap, badge.js`)

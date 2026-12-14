@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>&lt;gokhul-badge&gt; demo</title>
+<script src="/badge.js" defer></script>
+<style>
+  /* what each project's template does: load the site's two fonts (from gokhul.dev/fonts), so the card matches exactly */
+  @font-face { font-family: "Hanken Grotesk Variable"; src: url(/fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+  @font-face { font-family: "JetBrains Mono Variable"; src: url(/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap }
+  :root { color-scheme: light dark; --bg: light-dark(#fff, #000); --panel: light-dark(#f4f4f1, #0a0a0c); --line: light-dark(#d9d9d1, #242428); --fg: light-dark(#0a0a0b, #f4f4f2); --muted: light-dark(#54544d, #a3a39c) }
+  :root.light { color-scheme: light } :root.dark { color-scheme: dark }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px }
+  h1 { font-size: 22px; margin: 0 0 4px } h2 { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 48px 0 14px }
+  p { color: var(--muted); margin: 0 } code { font: 13px "JetBrains Mono Variable", ui-monospace, monospace }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px }
+  .bar button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer }
+  pre { margin: 0; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); overflow-x: auto; font: 13px/1.6 "JetBrains Mono Variable", ui-monospace, monospace }
+
+  /* a pretend tool, to see the card in context */
+  .tool { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden }
+  .tool header { padding: 16px 20px; border-bottom: 1px solid var(--line); font-weight: 650 }
+  .io { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line) }
+  .io textarea { width: 100%; min-height: 150px; border: 0; padding: 16px 20px; resize: vertical; background: var(--bg); color: var(--fg); font: 14px/1.6 "JetBrains Mono Variable", ui-monospace, monospace }
+  .tool footer { padding: 16px 20px; border-top: 1px solid var(--line) }
+  @media (max-width: 640px) { .io { grid-template-columns: 1fr } }
+
+  .widths { display: grid; gap: 16px }
+  .w { display: grid; gap: 6px } .w > span { font: 12px ui-monospace, Menlo, monospace; color: var(--muted) }
+  .w > div { resize: horizontal; overflow: hidden; max-width: 100%; padding: 12px; border: 1px dashed var(--line); border-radius: 12px }
+  .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px } .themes > div { padding: 20px; border-radius: 14px }
+  .themes .l { background: #fff; border: 1px solid #d9d9d1 } .themes .d { background: #000; border: 1px solid #242428 }
+  @media (max-width: 640px) { .themes { grid-template-columns: 1fr } }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar">
+    <div><h1>&lt;gokhul-badge&gt;</h1><p>The "built by" credit for side projects. One script, any framework.</p></div>
+    <button id="t" type="button">theme: system</button>
+  </div>
+
+  <h2>In a tool</h2>
+  <div class="tool">
+    <header>Base64</header>
+    <div class="io"><textarea aria-label="input">hello, world</textarea><textarea aria-label="output" readonly>aGVsbG8sIHdvcmxk</textarea></div>
+    <footer><gokhul-badge><a href="https://gokhul.dev">Gokhul</a></gokhul-badge></footer>
+  </div>
+
+  <h2>Any width (drag the corners)</h2>
+  <div class="widths">
+    <div class="w"><span>full width</span><div><gokhul-badge><a href="https://gokhul.dev">Gokhul</a></gokhul-badge></div></div>
+    <div class="w"><span>480px</span><div style="width:480px"><gokhul-badge><a href="https://gokhul.dev">Gokhul</a></gokhul-badge></div></div>
+    <div class="w"><span>320px (phone)</span><div style="width:320px"><gokhul-badge><a href="https://gokhul.dev">Gokhul</a></gokhul-badge></div></div>
+    <div class="w"><span>pill: variant="pill"</span><div><gokhul-badge variant="pill"><a href="https://gokhul.dev">Gokhul</a></gokhul-badge></div></div>
+  </div>
+
+  <h2>Fixed themes: theme="light" / theme="dark"</h2>
+  <div class="themes">
+    <div class="l"><gokhul-badge theme="light"><a href="https://gokhul.dev">Gokhul</a></gokhul-badge><br><gokhul-badge theme="light" variant="pill"><a href="https://gokhul.dev">Gokhul</a></gokhul-badge></div>
+    <div class="d"><gokhul-badge theme="dark"><a href="https://gokhul.dev">Gokhul</a></gokhul-badge><br><gokhul-badge theme="dark" variant="pill"><a href="https://gokhul.dev">Gokhul</a></gokhul-badge></div>
+  </div>
+
+  <h2>Use it</h2>
+  <pre>&lt;script src="https://gokhul.dev/badge.js" defer&gt;&lt;/script&gt;
+&lt;gokhul-badge&gt;&lt;a href="https://gokhul.dev"&gt;Gokhul&lt;/a&gt;&lt;/gokhul-badge&gt;
+
+&lt;!-- options --&gt;
+&lt;gokhul-badge variant="pill" theme="dark"&gt;…&lt;/gokhul-badge&gt;</pre>
+</main>
+<script>
+  // demo only: cycle the page theme to see the card follow it
+  const b = document.getElementById('t'), modes = ['system', 'light', 'dark']; let i = 0
+  b.onclick = () => { i = (i + 1) % 3; document.documentElement.className = modes[i] === 'system' ? '' : modes[i]; b.textContent = 'theme: ' + modes[i]
+    document.querySelectorAll('.tool gokhul-badge, .widths gokhul-badge').forEach((g) => modes[i] === 'system' ? g.removeAttribute('theme') : g.setAttribute('theme', modes[i])) }
+</script>
+</body>
+</html>

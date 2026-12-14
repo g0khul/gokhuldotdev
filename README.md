@@ -29,6 +29,7 @@ Text fields understand a little markdown: `[[projects]]` or `[[projects|label]]`
 - **SEO.** Each page has its own title, description and canonical URL, plus Open Graph tags and image (`public/og.png`). JSON-LD (`WebSite`, `ProfilePage`, `Person` with `sameAs` links) ties the site to GitHub, LinkedIn, X and Substack. `sitemap.xml` is generated on build. All of this is in `src/seo.ts`.
 - **Behaves like a normal website.** Real URLs and links, so ⌘/Ctrl-click opens a new tab. The back/forward buttons and reload keep your scroll position. Sections can be linked (`/#the-path`), and old `/#note` links still redirect.
 - **Writing feed.** Substack posts are fetched at build time and baked into the HTML. `api/substack.ts` (a Vercel function) refreshes them in the browser.
+- **Activity.** GitHub contributions and LeetCode submissions, a year at a time (2023 on), baked at build time and refreshed through `api/stats.ts`. Both sources are public; a `GITHUB_TOKEN` (fine-grained, public repos read-only, no permissions) raises GitHub's search limit. Set it in Vercel's environment variables, and in `.env` locally (gitignored).
 
 ```
 src/
@@ -39,22 +40,45 @@ src/
   Palette.tsx       ⌘K search
   seo.ts            <head> tags and structured data
   feed.ts           Substack RSS parsing (shared by build, API and browser)
+  stats.ts          GitHub + LeetCode activity (shared by build, API and browser)
+  badge.ts          the "built by" card for side projects (written to dist/badge.js)
   entry-server.tsx  build-time renderer
   index.css         all styles (tokens, layout, light/dark)
-scripts/prerender.js  writes dist/<page>/index.html, 404.html, sitemap.xml
+scripts/prerender.js  writes dist/<page>/index.html, 404.html, sitemap.xml, badge.js
 api/substack.ts       Vercel function: RSS → JSON
+api/stats.ts          Vercel function: activity for ?year=
 ```
 
 ## Commands
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173 (client-rendered; /api isn't served here)
+npm run dev       # http://localhost:5173 (client-rendered; /api/* and /badge.js are served too)
 npm run build     # type-check, build, prerender every page into dist/
 npm run lint
 ```
 
 Deployed on Vercel (`vercel.json` turns on clean URLs and long caching for hashed assets).
+
+## Badge for side projects
+
+Every side project credits the site with one script. The card is generated from `src/data.ts` on each build, so a change to name, role or status reaches every project on the next deploy here.
+
+```html
+<script src="https://gokhul.dev/badge.js" defer></script>
+<gokhul-badge><a href="https://gokhul.dev">Gokhul</a></gokhul-badge>
+```
+
+- `variant="pill"` for the small inline form; `theme="light"` or `theme="dark"` to fix the theme (default follows the system).
+- The link inside is the fallback for crawlers and no-JS visitors.
+- To match the site's type, a project loads the same fonts, served with CORS from `/fonts/`:
+
+```css
+@font-face { font-family: "Hanken Grotesk Variable"; src: url(https://gokhul.dev/fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+@font-face { font-family: "JetBrains Mono Variable"; src: url(https://gokhul.dev/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap }
+```
+
+Preview: `/badge.html` (noindex, not linked from the site).
 
 ## Keyboard
 

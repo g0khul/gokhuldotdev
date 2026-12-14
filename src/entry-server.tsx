@@ -3,6 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { App } from './App'
 import { NOTES, byPath, setPosts, setStats } from './notes'
 import { head } from './seo'
+export { badgeJs } from './badge'
 import { loadPosts, type Post } from './feed'
 import { loadStats, type Stats } from './stats'
 

@@ -1,7 +1,9 @@
 import { execSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { loadStats } from './src/stats'
+import { badgeJs } from './src/badge'
 import { loadPosts } from './src/feed'
 
 // GITHUB_TOKEN from .env / .env.local (gitignored) for the dev server's /api/stats; on Vercel it comes from the project's env vars
@@ -24,6 +26,11 @@ const devApi: Plugin = {
       })
     json('/api/substack', async () => ({ items: await loadPosts().catch(() => []) }))
     json('/api/stats', (q) => loadStats(Number(q.get('year')) || undefined))
+    // the side-project badge, as the build writes it to dist/badge.js
+    server.middlewares.use('/badge.js', (_req, res) => {
+      res.setHeader('content-type', 'text/javascript')
+      res.end(badgeJs(readFileSync('public/favicon.svg', 'utf8').trim()))
+    })
   },
 }
 
