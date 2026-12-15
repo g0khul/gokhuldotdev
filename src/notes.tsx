@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import { builds, experience, killed, lanes, link, notes, projects, site, social, type Block, type Thing } from './data'
+import { builds, experience, killed, lanes, lineup, link, notes, projects, site, social, type Block, type Thing } from './data'
 import { fetchPostsFrom, type Piece, type Post } from './feed'
 import { fetchStats, ghUrl, lcUrl, type Days, type Stats } from './stats'
 
@@ -428,7 +428,9 @@ export function md(text: string): ReactNode[] {
 const wikilinks = (text: string) => [...text.matchAll(/\[\[([^\]|]+)/g)].map((m) => m[1])
 
 /* ---------- blocks: each renders one collection from data.ts ---------- */
-const coverHost = (u?: string) => (u ? 'live · ' + host(u).split('.').slice(-2).join('.') : 'code only · github.com')
+// own subdomains in full (uuid.gokhul.dev); elsewhere just the domain, hiding generated ones (*.vercel.app)
+const coverHost = (u?: string) => !u ? 'code only · github.com'
+  : 'live · ' + (host(u).endsWith(host(site.url)) ? host(u) : host(u).split('.').slice(-2).join('.'))
 
 /** things: graph nodes and search results; about: extra words its section can be searched by */
 const BLOCKS: Record<Block, { things?: Thing[]; about?: string; render: () => ReactNode }> = {
@@ -454,7 +456,7 @@ const BLOCKS: Record<Block, { things?: Thing[]; about?: string; render: () => Re
                 <><div className="role">{e.roles[0].title}</div><p>{md(e.roles[0].text)}</p></>
               ) : (
                 <ol className="tl">
-                  {e.roles.map((r) => <li key={r.title}><span className="role">{r.title}</span><span className="d">{r.when}</span><p>{md(r.text)}</p></li>)}
+                  {e.roles.map((r) => <li key={r.title + r.when}><span className="role">{r.title}</span><span className="d">{r.when}</span><p>{md(r.text)}</p></li>)}
                 </ol>
               )}
             </div>
@@ -477,6 +479,14 @@ const BLOCKS: Record<Block, { things?: Thing[]; about?: string; render: () => Re
         </div>
       </div>
     )),
+  },
+  '@lineup': {
+    about: lineup.map((t) => t.name).join(' · '),
+    render: () => (
+      <ul className="lu">
+        {lineup.map((t) => <li key={t.name} id={slug(t.name)}><h3>{t.name}</h3><p>{t.text}</p></li>)}
+      </ul>
+    ),
   },
   '@projects': {
     things: projects,

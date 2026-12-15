@@ -58,7 +58,6 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line2); border-radius: 5px
 .ti:hover { background: var(--elev); color: var(--fg) }
 .ti .g { width: 14px; font: 12px var(--mono); color: var(--dim); text-align: center }
 .ti.on { background: var(--acc-soft); color: var(--fg); font-weight: 600 } .ti.on .g { color: var(--acc-ink) }
-.ti .n { margin-left: auto; font: 12px var(--mono); color: var(--dim) }
 .sfoot { flex: none; display: flex; align-items: center; gap: 4px; height: var(--bar); padding: 0 6px 0 14px; border-top: 1px solid var(--line) }
 .sfoot .ib { width: 26px; height: 26px }
 .avail { flex: 1; display: flex; align-items: center; gap: 8px; height: 100%; font: 12px var(--mono); color: var(--ok-ink); text-decoration: none; text-shadow: 0 0 12px color-mix(in srgb, var(--ok) 45%, transparent) }
@@ -147,14 +146,16 @@ h1:is(:hover, :active)::before { opacity: 1 } .wl:hover { background: var(--acc-
 /* a narrow column (tablet portrait, phones, both panels on a small laptop) stacks the label over the entry */
 @container note (max-width: 620px) { .rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px } }
 .rows > div:last-child { border-bottom: 0 }
+.lu { list-style: none; margin: 0; padding: 0 } .lu li { padding: 14px 0; border-bottom: 1px solid var(--line) } .lu li:last-child { border-bottom: 0 }
+.lu h3 { margin: 0; font-size: 17px; color: var(--fg) } .lu p { margin: 4px 0 0; font-size: 15px; color: var(--muted) }
 .rows .l { font: 13px var(--mono); color: var(--dim); padding-top: 3px }
 .rows h3 { margin: 0; font-size: 17px; color: var(--fg) }
 .rows p { margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted) }
 .role { font: 13px var(--mono); color: var(--acc-ink) }
 .tl { list-style: none; margin: 8px 0 0; padding: 0 0 0 18px; border-left: 1px solid var(--line2); display: flex; flex-direction: column; gap: 14px }
-.tl li { position: relative }
-.tl li::before { content: ""; position: absolute; left: -23px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--line2) }
-.tl li:first-child::before { background: var(--acc) }
+.tl > li { position: relative }
+.tl > li::before { content: ""; position: absolute; left: -23px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--line2) }
+.tl > li:first-child::before { background: var(--acc) }
 .tl .d { font: 13px var(--mono); color: var(--dim); margin-left: 8px }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px }
 .tags span { padding: 2px 10px; border: 1px solid var(--line2); border-radius: 99px; font: 13px/1.6 var(--mono); color: var(--muted) }
@@ -228,8 +229,8 @@ h1:is(:hover, :active)::before { opacity: 1 } .wl:hover { background: var(--acc-
 .pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line) }
 .lab + .ment + .pager { border: 0; padding-top: 0; margin-top: 24px }
 /* previous hugs the left, next the right; each keeps its size even when alone */
-.pager a { flex: 0 1 300px; background: none; min-height: 64px } .pager .nx { margin-left: auto; text-align: right }
-.pager small { display: block; font: 13px var(--mono); color: var(--dim) } .pager b { font-size: 16px }
+.pager a { flex: 0 0 min(152px, calc(50% - 5px)); padding: 8px 12px; background: none } .pager .nx { margin-left: auto; text-align: right }
+.pager small { display: block; font: 12px var(--mono); color: var(--dim) } .pager b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 .site { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--dim) }
 
 /* ---------- rail ---------- */

@@ -42,6 +42,7 @@ export interface Thing {
 
 export interface Job extends Thing {
   when: string
+  /** newest first. Story numbers (pace, time, scope) go here; outcome percentages live in the resume */
   roles: { title: string; when?: string; text: string }[]
 }
 
@@ -49,55 +50,44 @@ export const experience: Job[] = [
   {
     name: 'Synkcode',
     when: 'Feb 2026 – now',
-    tech: ['Python', 'Django', 'Kafka', 'REST API'],
+    tech: ['Python', 'Django', 'Kafka', 'Celery', 'REST API', 'Kubernetes', 'JavaScript'],
     roles: [
       {
         title: 'Python Developer',
-        when: 'Dec 2026 – Present',
-        text: 'Back to building full time, in Python, Django and REST APIs.',
+        when: 'Dec 2026 – now',
+        text: 'Back on the code full time. The first thing I took on was a problem every project here shared: database migrations were never kept in Git, so on Kubernetes each new pod tried to replay history the database already had, and failed. I brought the migration history into the codebases, lined it up with every environment, bare metal and Kubernetes, **without losing any data**, then walked each developer on the team through switching over.',
       },
       {
         title: 'Project Manager',
         when: 'Sep 2026 – Nov 2026',
-        text: 'Ran technical delivery across **4 client projects** spanning **3 codebases**. Turned client specs and architecture meetings into Jira epics and tasks, coordinated backend and frontend developers through blockers and releases, and led triage across dev, staging and production. Stayed hands-on: implemented **~40% of 84 use cases** for a Dubai Customs compliance platform in Django and REST APIs.',
+        text: 'Promoted straight from developer to project manager, running **4 client projects across 3 codebases** for three months while still writing much of the code. A client demo came up on short notice, so I worked weekends and built **about 40% of the 84 documented use cases** myself, took over a third project and built it **from zero** by reshaping an existing one, then presented the new system to the client. Along the way the codebases went from **zero tests** to unit tests on everything we had shipped, with commit hooks to keep it that way, and I got them ready to move from bare metal to Kubernetes alongside DevOps. It taught me how projects really get delivered, and that I do my best work closest to the code.',
       },
       {
         title: 'Python Developer',
-        when: 'Feb 2026 – Sep 2026',
-        text: 'Built **full Arabic localization** (LTR to RTL) into an English-only enterprise app without breaking the existing UI. Integrated **Kafka** producers and consumers across upstream ingestion and downstream analytics services, and optimized declaration-to-risk-profile matching with candidate filtering, indexing and hashing.',
+        when: 'Feb 2026 – Aug 2026',
+        text: 'Joined fixing bugs and building features across client projects. When the company reorganized into backend and frontend teams, I settled into one product line: **2 codebases, 3 modules**, Django microservices. I worked on the **Kafka** pipelines between services and the Celery jobs behind them, made risk matching faster with filtering, indexing and hashing, and added full Arabic support to an app built only for English, reworking every page, card and container to read right to left.',
       },
     ],
   },
   {
     name: 'Galvanize Global Education',
     when: 'Nov 2023 – Jan 2026',
-    tech: ['Django', 'PHP'],
+    tech: ['Python', 'Django', 'Angular', 'PHP', 'AWS'],
     roles: [
       {
         title: 'Software Development Engineer I',
-        text: 'Built an assessment platform for **2K+ learners** (GRE, SAT, TOEFL, IELTS). Owned **~50% of features**, built the IELTS module end-to-end (**~20% enrollment increase**), led the PHP → Django migration (**~40% cost reduction**, **~60% fewer defects**).',
+        text: 'My first engineering job: **2 years and 3 months** at a company building its own exam preparation product for **2,000+ learners** preparing for GRE, SAT, TOEFL and IELTS. My **first year** was the **Django** backend, from bug fixes to new features. By the **second**, I was shipping whole features from the Angular front end down to the database. I built the IELTS module end to end and the score prediction behind the practice tests, and led the move from old PHP code to Django. There was no CI/CD, so for my **last year** releases and the AWS servers were mine too: shipping by hand, watching the servers and fixing production when it broke.',
       },
     ],
   },
   {
-    name: 'Self Employed',
-    when: 'Jun 2023 – Sep 2023',
-    tech: ['Java', 'Spring Boot', 'Python'],
+    name: 'Technical training',
+    when: 'Feb 2023 – Sep 2023',
+    tech: ['C', 'Java', 'Python'],
     roles: [
       {
-        title: 'Freelance Technical Trainer',
-        text: 'Delivered training on Java, Spring Boot, C, Python and Computer Networks to **100+ students**. Designed real-world coding exercises tailored to various skill levels.',
-      },
-    ],
-  },
-  {
-    name: 'Six Phrase Edutech',
-    when: 'Feb 2023 – Apr 2023',
-    tech: ['DSA'],
-    roles: [
-      {
-        title: 'Technical Trainer Intern',
-        text: 'Taught DSA and Competitive Programming to 3rd and 4th-year students. Mentored **100+ students** through live coding sessions and weekly assessments.',
+        title: 'Before engineering',
+        text: 'Teaching came first. In my final semester of college I joined **Six Phrase Edutech** as a trainer intern, spending a week to 20 days at a time at colleges across **Tamil Nadu, Andhra Pradesh, Telangana and Karnataka**, teaching programming and problem solving to third and final year students. After my exams I did the same freelance, across C, Python, Java, R, React and SQL. **200+ students** in all.',
       },
     ],
   },
@@ -114,6 +104,15 @@ export interface Build extends Thing {
 /** what's in progress; empty shows a 'nothing right now' line. Finished or stopped work goes in projects. */
 export const builds: Build[] = []
 
+/** next up, not started: single purpose developer tools, each its own site. Move one to builds when work starts */
+export const lineup = [
+  { name: 'Hash generator', text: 'Hash text and files with the common algorithms.' },
+  { name: 'Encode / decode', text: 'URL, Base64, HTML and other encodings, both ways, in one place.' },
+  { name: 'JSON formatter', text: 'Format, validate and minify JSON.' },
+  { name: 'Base converter', text: 'Convert between any bases: 2, 8, 16, 32, 64 and more.' },
+  { name: 'Diff', text: 'Compare any two texts, code or JSON.' },
+]
+
 
 export interface Project extends Thing {
   text: string
@@ -129,8 +128,15 @@ export interface Project extends Thing {
 
 export const projects: Project[] = [
   {
+    name: 'UUID Generator',
+    text: 'Generate UUIDs in the browser, every version in use today (v1, v3, v4, v5, v6, v7), one or a thousand at a time. Nothing leaves your machine.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind'],
+    code: 'https://github.com/g0khul/uuid-generator',
+    live: 'https://uuid.gokhul.dev',
+  },
+  {
     name: 'CareerByteCode',
-    text: 'Backend for a career platform, built and run solo from zero to one. Node.js on Kubernetes with PostgreSQL and Redis, held under 300ms at under $100 a month.',
+    text: 'Backend for a career platform, built and run solo from zero to one. Node.js on Kubernetes with PostgreSQL and Redis, kept fast on a small budget.',
     tech: ['Node.js', 'TypeScript', 'PostgreSQL', 'Redis', 'Kubernetes', 'Docker'],
     status: 'discontinued',
   },
@@ -150,7 +156,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Note App',
-    text: 'Full-stack note-taking app with CRUD, reusable components and responsive design.',
+    text: 'A full stack app for taking notes, with CRUD, reusable components and responsive design.',
     tech: ['React', 'TypeScript', 'Tailwind', 'REST API'],
     code: 'https://github.com/g0khul/note-app',
     live: 'https://note-app-mu-indol.vercel.app/',
@@ -177,10 +183,10 @@ export const lanes = [
 /**
  * The notes, in sidebar order. Each section is a heading (optional) and a body: a list of
  * paragraphs, plus blocks that render a collection above:
- *   @hero @actions @experience @builds @projects @killed @feed @lanes @socials @activity
+ *   @hero @actions @experience @builds @lineup @projects @killed @feed @lanes @socials @activity
  * A note that shows a collection also gets its entries as graph nodes and search results.
  */
-export type Block = '@hero' | '@actions' | '@experience' | '@builds' | '@projects' | '@killed' | '@feed' | '@lanes' | '@socials' | '@activity'
+export type Block = '@hero' | '@actions' | '@experience' | '@builds' | '@lineup' | '@projects' | '@killed' | '@feed' | '@lanes' | '@socials' | '@activity'
 
 export interface NoteData {
   id: string
@@ -229,10 +235,11 @@ export const notes: NoteData[] = [
     title: "what i'm building",
     group: 'workspace',
     icon: '▸',
-    desc: `What ${site.name} is building on the side right now.`,
-    excerpt: 'What I am building on the side right now, while it is still in progress.',
+    desc: `What ${site.name} is building on the side, and the developer tools lined up next.`,
+    excerpt: 'What I am building on the side, and the small developer tools lined up next.',
     sections: [
-      { h: 'builds', body: ['@builds'] },
+      ...(builds.length ? [{ h: 'builds', body: ['@builds' as const] }] : []),
+      { h: 'lined up', body: ['Small developer tools, each doing one job on its own site, following the [[projects|UUID generator]].', '@lineup'] },
     ],
   },
   {

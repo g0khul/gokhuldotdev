@@ -323,7 +323,7 @@ export function App({ url }: { url: string }) {
                 <div className="grp">{g}</div>
                 {NOTES.filter((n) => n.group === g).map((n) => (
                   <a key={n.id} className={'ti' + (n.id === id ? ' on' : '')} href={n.path} aria-current={n.id === id ? 'page' : undefined}>
-                    <span className="g">{n.icon}</span>{n.title}<span className="n">{ORDER.indexOf(n.id) + 1}</span>
+                    <span className="g">{n.icon}</span>{n.title}
                   </a>
                 ))}
               </Fragment>
