@@ -60,7 +60,7 @@ export const experience: Job[] = [
       {
         title: 'Project Manager',
         when: 'Sep 2026 – Nov 2026',
-        text: 'Promoted straight from developer to project manager, running **4 client projects across 3 codebases** for three months while still writing much of the code. A client demo came up on short notice, so I worked weekends and built **about 40% of the 84 documented use cases** myself, took over a third project and built it **from zero** by reshaping an existing one, then presented the new system to the client. Along the way the codebases went from **zero tests** to unit tests on everything we had shipped, with commit hooks to keep it that way, and I got them ready to move from bare metal to Kubernetes alongside DevOps. It taught me how projects really get delivered, and that I do my best work closest to the code.',
+        text: 'Promoted straight from developer to project manager, leading **a team of 7 across 4 client projects and 3 codebases** for three months while still writing much of the code. A client demo came up on short notice, so I worked weekends to drive **34 of the 61 use cases** to completion, took over a third project and built it **from zero** by reshaping an existing one, then presented the new system to the client. Along the way I added commit hooks to keep code quality in check, and got the codebases ready to move from bare metal to Kubernetes alongside DevOps. It taught me how projects really get delivered, and that I do my best work closest to the code.',
       },
       {
         title: 'Python Developer',
